@@ -17,7 +17,7 @@ jobs:
       - name: 사이트 파일만 모으기
         run: |
           mkdir dist
-          cp index.html data.js icon.png dist/
+          cp index.html data.js icon.png logo.png dist/
 
       - name: Cloudflare Pages에 올리기
         uses: cloudflare/wrangler-action@v3
