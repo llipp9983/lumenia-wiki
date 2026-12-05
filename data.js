@@ -89,9 +89,6 @@ cats: [
   { id: 'mail', name: '우편함', desc: '보상이나 다른 사람이 보낸 아이템을 받는 곳이에요.',
     open: [['menu','메인 메뉴 → 우편함'],['cmd','/dpmb open']],
     steps: ['우편함을 열어요.','받을 우편을 눌러 아이템을 꺼내요.'] },
-  { id: 'bounty', name: '현상금과 카르마', desc: '다른 플레이어에게 현상금을 걸 수 있어요.',
-    open: [['cmd','/bounty list'],['cmd','/karma top']],
-    steps: ['/bounty set 닉네임 금액 으로 현상금을 걸어요.','/bounty add 닉네임 금액 으로 더 얹어요.','/karma datame 로 내 카르마를 봐요.'] },
   { id: 'donate', name: '마을 기부함', desc: '모두 함께 아이템을 기부해서 목표를 채우면 서버 전체에 하루 동안 부스트가 걸려요.',
     open: [['npc','로비 마을 기부함 NPC']],
     steps: ['기부함 NPC에서 필요한 아이템을 확인해요.','아이템을 기부해요.','목표가 다 차면 모두가 부스트를 받아요.'] }
