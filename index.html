@@ -52,7 +52,8 @@ nav a[aria-current=page]{color:#ffe496;border-color:var(--edge);background:#1c34
 .big{font-family:Galmuri14;font-weight:700;font-size:clamp(48px,8.5vw,100px);line-height:1;letter-spacing:.04em;color:#e9e9e9;text-shadow:3px 3px 0 #8a8a8a,6px 6px 0 #3c3c3c,8px 8px 0 #000}
 .big span{display:inline-block}
 .biglogo{margin:0 0 6px;line-height:0}
-.biglogo img{display:block;width:clamp(240px,42vw,520px);height:auto;filter:drop-shadow(4px 4px 0 rgba(0,0,0,.55));animation:drop .5s steps(5) both}
+.biglogo img{display:block;width:280px;height:auto;image-rendering:pixelated;filter:drop-shadow(4px 4px 0 rgba(0,0,0,.55));animation:drop .5s steps(5) both}
+@media(min-width:760px){.biglogo img{width:560px}}
 .sub{display:inline-block;margin:14px 0 6px;color:#ffff55;font-size:clamp(15px,1.6vw,18px);text-shadow:2px 2px 0 #3f3f00;transform:rotate(-4deg);transform-origin:left;animation:pulse 1.6s ease-in-out infinite}
 @keyframes pulse{50%{transform:rotate(-4deg) scale(1.05)}}
 .scene p{margin:10px 0 18px;color:#dfe4ff;max-width:28em;text-shadow:2px 2px 0 #000}
@@ -360,7 +361,7 @@ function scene() {
   const st = stones.map(([x, y], k) => `<g class="stone" tabindex="0" role="link" aria-label="${k + 1}단계 ${esc(W.guide[k].name)}" data-step="${k + 1}"><rect class="face" x="${x - 1}" y="${y - 9}" width="9" height="9" fill="#ffb000" stroke="#000" stroke-width=".6"/><rect x="${x}" y="${y - 8}" width="7" height="1" fill="#ffe08a"/><rect x="${x + 6}" y="${y - 8}" width="1" height="7" fill="#b77800"/><text x="${x + 3.5}" y="${y - 2.2}" text-anchor="middle" font-family="Galmuri9,monospace" font-size="6" font-weight="700" fill="#3b2600">${k + 1}</text></g>`).join('');
   return `<section class="scene" aria-label="로비 튜토리얼 길"><svg viewBox="0 0 240 120" preserveAspectRatio="xMidYMax slice" role="img" aria-label="성문까지 이어지는 일곱 개의 금 블록 길">${out}
   ${st}<g id="hero" aria-hidden="true">${heroArt()}</g></svg>
-  <div class="title"><h1 class="biglogo"><img src="logo.png" width="1120" height="384" alt="루메니아"></h1>
+  <div class="title"><h1 class="biglogo"><img src="logo.png" width="280" height="96" alt="루메니아"></h1>
   <span class="sub">처음이라도 걱정 마세요!</span>
   <p>로비 튜토리얼 길과 같은 순서로 서버를 안내해요. 금 블록을 누르면 그 단계로 가요.</p>
   <div class="cta"><a class="mbtn go" href="#guide">${ic('lobby')}튜토리얼 길 따라가기</a><button class="mbtn" type="button" data-search>${ic('search')}시스템 검색</button></div></div></section>`;
