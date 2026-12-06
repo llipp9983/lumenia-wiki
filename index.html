@@ -364,7 +364,7 @@ function scene() {
 }
 
 function home() {
-  const keys = [['Shift+F','메인 메뉴','거의 모든 기능이 여기 있어요','menu'],['F','스킬 모드','배운 스킬을 핫바로 써요','skills'],['N','네임플레이트','머리 위 이름표 고르기 (모드)','nameplate']];
+  const keys = [['Home','메인 메뉴','거의 모든 기능이 여기 있어요','menu'],['F','스킬 모드','배운 스킬을 핫바로 써요','skills'],['N','네임플레이트','머리 위 이름표 고르기 (모드)','nameplate']];
   return scene() + `<section class="band"><div class="wrap"><div class="cathead"><h2>이 세 키만 기억하세요</h2><p>게임 안에서 가장 자주 누르게 될 키예요.</p></div>
   <div class="keys">${keys.map(([k, t, d, id]) => `<a class="key mc" href="#${id}"><span class="cap">${esc(k)}</span><span><b>${esc(t)}</b><span>${esc(d)}</span></span></a>`).join('')}</div></div></section>
   <div id="systems">${W.cats.map(c => `<section class="band" id="cat-${c.id}"><div class="wrap"><div class="cathead">${icon(c.id)}<h2>${esc(c.name)}</h2><p>${esc(c.blurb)}</p></div><div class="grid">${c.items.map(card).join('')}</div></div></section>`).join('')}
