@@ -46,9 +46,16 @@ nav a[aria-current=page]{color:#ffe496;border-color:var(--edge);background:#1c34
 .tools{display:flex;gap:8px}
 .tools .mbtn{min-height:40px;padding:6px 12px;font-size:15px}
 .tools kbd{font:12px Galmuri9;background:#5e3a28;border:1px solid var(--edge);padding:0 5px}
-.scene{position:relative;overflow:hidden;background:#0b1340;border-bottom:4px solid var(--edge);box-shadow:0 -2px 0 var(--gold) inset}
-.scene svg{display:block;width:100%;height:clamp(320px,46vw,560px);shape-rendering:crispEdges;image-rendering:pixelated}
-.scene .title{position:absolute;left:max(16px,4vw);top:clamp(20px,4vw,44px);max-width:min(560px,88%);color:#fff}
+.scene{position:relative;overflow:hidden;background:#0a1138;border-bottom:4px solid var(--edge);box-shadow:0 -2px 0 var(--gold) inset}
+.scene svg{display:block;width:100%;height:clamp(160px,50vw,560px);shape-rendering:crispEdges;image-rendering:pixelated}
+.scene .title{color:#fff}
+/* narrow: the title sits in the night sky above the road, so it never covers the gold blocks */
+@media(max-width:1639px){.scene{display:flex;flex-direction:column-reverse}.scene .title{padding:clamp(20px,4vw,40px) max(16px,4vw) 4px}}
+/* wide: the scene is drawn whole on the right (meet) and the sky/ground bands continue under the title on the left */
+@media(min-width:1640px){
+.scene{background:linear-gradient(#0a1138 0 13.34%,#0f1a4c 13.34% 26.67%,#152462 26.67% 40%,#1d3080 40% 53.34%,#26409e 53.34% 65%,#1a2a6e 65% 90%,#5d9b3a 90% 92.5%,#866043 92.5%)}
+.scene svg{height:clamp(480px,calc((100vw - 660px) / 2),560px)}
+.scene .title{position:absolute;left:max(16px,3vw);top:clamp(20px,3vw,40px);max-width:600px}}
 .big{font-family:Galmuri14;font-weight:700;font-size:clamp(48px,8.5vw,100px);line-height:1;letter-spacing:.04em;color:#e9e9e9;text-shadow:3px 3px 0 #8a8a8a,6px 6px 0 #3c3c3c,8px 8px 0 #000}
 .big span{display:inline-block}
 .biglogo{margin:0 0 6px;line-height:0}
@@ -133,7 +140,7 @@ ol.steps li:not(:last-child)::after{content:"";position:absolute;left:16px;top:3
 .shots{display:grid;gap:16px;margin:0 0 26px}
 @media(min-width:640px){.shots.n2{grid-template-columns:1fr 1fr}.shots.n3{grid-template-columns:repeat(3,1fr)}}
 .shot{margin:0;background:var(--paper);border:3px solid var(--edge);box-shadow:0 0 0 3px var(--gold),0 0 0 5px var(--edge)}
-.shot img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.shot img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;image-rendering:auto}
 .shot figcaption{padding:7px 12px 8px;font-size:14px;color:var(--soft);border-top:3px solid var(--edge)}
 .gallery{display:grid;gap:16px;grid-template-columns:1fr 1fr}
 @media(min-width:760px){.gallery{grid-template-columns:repeat(3,1fr)}}
@@ -339,6 +346,8 @@ function startHero() {
   heroRAF = requestAnimationFrame(frame);
 }
 
+const WIDE = matchMedia("(min-width:1640px)");
+WIDE.addEventListener('change', () => { const v = document.querySelector('.scene svg'); if (v) v.setAttribute('preserveAspectRatio', WIDE.matches ? 'xMaxYMax meet' : 'xMidYMax slice'); });
 function scene() {
   // pixel units: 240 x 120. Terrain climbs in steps from the left to the castle gate.
   const steps = [[0,40,108],[40,72,104],[72,104,100],[104,136,96],[136,240,92]];
@@ -370,7 +379,7 @@ function scene() {
   const stones = [[10,108],[34,108],[54,104],[80,100],[112,96],[140,92],[164,92]];
   HERO_PTS = stones.map(([x, y]) => [x + 3.5, y - 9]).concat([[cx + 36, 92]]);
   const st = stones.map(([x, y], k) => `<g class="stone" tabindex="0" role="link" aria-label="${k + 1}단계 ${esc(W.guide[k].name)}" data-step="${k + 1}"><rect class="face" x="${x - 1}" y="${y - 9}" width="9" height="9" fill="#ffb000" stroke="#000" stroke-width=".6"/><rect x="${x}" y="${y - 8}" width="7" height="1" fill="#ffe08a"/><rect x="${x + 6}" y="${y - 8}" width="1" height="7" fill="#b77800"/><text x="${x + 3.5}" y="${y - 2.2}" text-anchor="middle" font-family="Galmuri9,monospace" font-size="6" font-weight="700" fill="#3b2600">${k + 1}</text></g>`).join('');
-  return `<section class="scene" aria-label="로비 튜토리얼 길"><svg viewBox="0 0 240 120" preserveAspectRatio="xMidYMax slice" role="img" aria-label="성문까지 이어지는 일곱 개의 금 블록 길">${out}
+  return `<section class="scene" aria-label="로비 튜토리얼 길"><svg viewBox="0 0 240 120" preserveAspectRatio="${WIDE.matches ? 'xMaxYMax meet' : 'xMidYMax slice'}" role="img" aria-label="성문까지 이어지는 일곱 개의 금 블록 길">${out}
   ${st}<g id="hero" aria-hidden="true">${heroArt()}</g></svg>
   <div class="title"><h1 class="biglogo"><img src="logo.png" width="280" height="96" alt="루메니아"></h1>
   <span class="sub">처음이라도 걱정 마세요!</span>
