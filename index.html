@@ -130,6 +130,13 @@ ol.steps li:not(:last-child)::after{content:"";position:absolute;left:16px;top:3
 .region{padding:14px 16px}
 .region{padding:18px 18px 16px}.region .sw{display:block;height:10px;margin:-8px -8px 12px;background:var(--c);border:2px solid var(--edge)}
 .region small{color:var(--soft);font-size:13px}.region p{margin:6px 0 0;font-size:15px}
+.shots{display:grid;gap:16px;margin:0 0 26px}
+@media(min-width:640px){.shots.n2{grid-template-columns:1fr 1fr}.shots.n3{grid-template-columns:repeat(3,1fr)}}
+.shot{margin:0;background:var(--paper);border:3px solid var(--edge);box-shadow:0 0 0 3px var(--gold),0 0 0 5px var(--edge)}
+.shot img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.shot figcaption{padding:7px 12px 8px;font-size:14px;color:var(--soft);border-top:3px solid var(--edge)}
+.gallery{display:grid;gap:16px;grid-template-columns:1fr 1fr}
+@media(min-width:760px){.gallery{grid-template-columns:repeat(3,1fr)}}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:20px;align-items:start}
 .two>div{padding:18px}
 .two h2{margin-bottom:10px}
@@ -376,6 +383,7 @@ function home() {
   const N = W.notice;
   return scene() + `<section class="band" id="notice"><div class="wrap"><div class="cathead"><h2>${esc(N.title)}</h2><p>${esc(N.blurb)}</p></div>
   <div class="tip"><b>입장료</b> ${esc(N.fee)}</div><div class="tip" style="margin-top:14px"><b>운영 안내</b> ${esc(N.ops)}</div></div></section>
+  <section class="band"><div class="wrap"><div class="cathead"><h2>루메니아 둘러보기</h2><p>실제 서버에서 찍은 모습이에요.</p></div><div class="gallery">${W.gallery.map(([f, c]) => `<figure class="shot"><img src="img/photos/${f}.jpg" width="960" height="540" loading="lazy" alt="${esc(c)}"><figcaption>${esc(c)}</figcaption></figure>`).join('')}</div></div></section>
   <section class="band"><div class="wrap"><div class="cathead"><h2>이 세 키만 기억하세요</h2><p>게임 안에서 가장 자주 누르게 될 키예요.</p></div>
   <div class="keys">${keys.map(([k, t, d, id]) => `<a class="key mc" href="#${id}"><span class="cap">${esc(k)}</span><span><b>${esc(t)}</b><span>${esc(d)}</span></span></a>`).join('')}</div></div></section>
   <div id="systems">${W.cats.map(c => `<section class="band" id="cat-${c.id}"><div class="wrap"><div class="cathead">${icon(c.id)}<h2>${esc(c.name)}</h2><p>${esc(c.blurb)}</p></div><div class="grid">${c.items.map(card).join('')}</div></div></section>`).join('')}
@@ -389,12 +397,14 @@ const shown = i => {
   const tip = i.tip ? i.tip.replace(/\s*\(\/[^)]*\)/g, '') : '';
   return {open: i.open.filter(o => o[0] !== 'cmd'), steps: i.steps.filter(s => !hasCmd(s)), tip: hasCmd(tip) ? '' : tip};
 };
+const shots = id => { const a = (W.shots || {})[id]; return a ? `<div class="shots n${Math.min(3, a.length)}">${a.map(([f, c]) => `<figure class="shot"><img src="img/photos/${f}.jpg" width="960" height="540" loading="lazy" alt="${esc(c)}"><figcaption>${esc(c)}</figcaption></figure>`).join('')}</div>` : ''; };
 function doc(i) {
   const c = i.cat, v = shown(i);
   return `<div class="wrap band doc"><article class="mc page">
   <div class="crumb"><a href="#">홈</a> / <a href="#cat-${c.id}">${esc(c.name)}</a></div>
   <h1>${esc(i.name)}${i.mod ? '<span class="tag">모드 필요</span>' : ''}</h1>
   <p class="lead">${esc(i.desc)}</p>
+  ${shots(i.id)}
   ${v.open.length ? `<section class="sec"><h2>여는 법</h2><div class="chips">${v.open.map(chip).join('')}</div></section>` : ''}
   ${v.steps.length ? `<section class="sec"><h2>이렇게 써요</h2><ol class="steps">${v.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol></section>` : ''}
   ${v.tip ? `<section class="sec"><div class="tip">${esc(v.tip)}</div></section>` : ''}
@@ -419,6 +429,7 @@ function shift() {
   return `<section class="shead band"><div class="wrap"><div class="crumb" style="color:#cbbcff"><a href="#" style="color:#cbbcff">홈</a> / 시프트 차원</div>
   <h1>시프트 차원</h1><p>${esc(S.intro)}</p><p><b style="color:#ffff55">들어가는 법</b> ${esc(S.enter)}</p>
   <div class="route" aria-label="추천 진행 순서">${S.route.map(r => `<span>${esc(r)}</span>`).join('')}</div></div></section>
+  <section class="band" style="padding-bottom:0"><div class="wrap">${shots('shift')}</div></section>
   <section class="band"><div class="wrap"><div class="cathead">${icon('shift')}<h2>네 개의 지역</h2><p>${esc(S.world)}</p></div>
   <div class="regions">${S.regions.map(([k, e, d, c]) => `<div class="region mc" style="--c:${c}"><span class="sw"></span><h3>${esc(k)}</h3><small>${esc(e)}</small><p>${esc(d)}</p></div>`).join('')}</div></div></section>
   <section class="band" style="padding-top:0"><div class="wrap two"><div class="mc"><h2>평화로운 생물</h2>${dl(S.calm)}</div><div class="mc"><h2>적대적 생물</h2>${dl(S.hostile)}<div class="tip" style="margin-top:14px">${esc(S.hostileTip)}</div></div></div></section>

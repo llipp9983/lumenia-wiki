@@ -1,6 +1,22 @@
 // 루메니아 위키 내용. 수치(확률·가격·보상량)는 넣지 않는다. 예외: 서버 입장료(사용자 요청, 2026-12-08).
 // open 칩 종류: key(단축키) cmd(명령어, 클릭하면 복사) menu(메뉴 버튼) npc(NPC·장소)
 window.WIKI = {
+shots: {
+  lobby: [['lobby', '로비 전경. 금 블록 길이 성문까지 이어져요.']],
+  worlds: [['plaza', '성채 광장. 각 월드로 가는 포탈이 나란히 있어요.']],
+  menu: [['menu', 'Home 키로 여는 책 모양 메인 메뉴']],
+  rpgtown: [['dungeon', 'RPG 마을의 오버월드, 네더, 엔더 던전 입구']],
+  raid: [['ender', '엔더 드래곤과 싸우는 월드레이드'], ['wither', '위더와 싸우는 월드레이드']],
+  archaeology: [['archaeo', '고고학 아이템 컬렉션']],
+  fishing: [['fishing', '입질이 오면 화면 안내에 맞춰 클릭해요.']],
+  insect: [['insect', '곤충 도감']],
+  cooking: [['cook', '요리 NPC와 진행 중인 요리'], ['recipe', '요리 레시피 목록']],
+  claim: [['house', '내 땅에 지은 집을 가구로 꾸민 모습']],
+  cosmetic: [['style', '옷장 코스메틱을 입은 모습']],
+  nameplate: [['nameplate', '머리 위 네임플레이트']],
+  shift: [['shift2', '사막처럼 메마른 지역과 하늘의 해파리'], ['shift3', '버섯 기둥과 떠다니는 섬'], ['shift1', '안개 낀 하늘섬 지대']]
+},
+gallery: [['lobby', '로비'], ['plaza', '성채 광장'], ['dungeon', 'RPG 마을 던전'], ['shift3', '시프트 차원'], ['wither', '월드레이드'], ['house', '내 집 꾸미기']],
 notice: {
   title: '루메니아 이용 안내',
   blurb: '스트리머들이 함께 방송하며 사는 서버예요.',
