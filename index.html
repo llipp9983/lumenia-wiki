@@ -107,6 +107,8 @@ ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
 ol.steps li{counter-increment:s;position:relative;padding:4px 0 14px 50px}
 ol.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:34px;height:34px;display:grid;place-items:center;background:var(--gold);color:#3b2600;font-family:Galmuri14;font-weight:700;border:2px solid var(--edge);box-shadow:inset 2px 2px 0 #ffe496,inset -2px -2px 0 #966422}
 ol.steps li:not(:last-child)::after{content:"";position:absolute;left:16px;top:36px;bottom:0;width:2px;background:repeating-linear-gradient(var(--soft) 0 4px,transparent 4px 8px)}
+.tip .apply{display:inline-block;margin-left:6px;padding:2px 10px;background:var(--green);color:#fff6d8;border:2px solid var(--gold);text-decoration:none}
+.tip .apply:hover,.tip .apply:focus-visible{background:var(--gold);color:var(--green)}
 .tip{padding:12px 16px 12px 20px;background:var(--paper);border:2px solid var(--edge);box-shadow:inset 6px 0 0 var(--green),inset 8px 0 0 var(--gold)}
 .side{align-self:start;padding:14px}
 @media(min-width:900px){.side{position:sticky;top:90px}}
@@ -391,7 +393,7 @@ function home() {
   const keys = [['Home','메인 메뉴','거의 모든 기능이 여기 있어요','menu'],['F','스킬 모드','배운 스킬을 핫바로 써요','skills'],['N','네임플레이트','머리 위 이름표 고르기 (모드)','nameplate']];
   const N = W.notice;
   return scene() + `<section class="band" id="notice"><div class="wrap"><div class="cathead"><h2>${esc(N.title)}</h2><p>${esc(N.blurb)}</p></div>
-  <div class="tip"><b>입장료</b> ${esc(N.fee)}</div><div class="tip" style="margin-top:14px"><b>운영 안내</b> ${esc(N.ops)}</div></div></section>
+  <div class="tip"><b>입장료</b> ${esc(N.fee)}</div><div class="tip" style="margin-top:14px"><b>참여 신청</b> ${esc(N.apply.text)} <a class="apply" href="${esc(N.apply.url)}" target="_blank" rel="noopener">신청서 작성하기</a></div><div class="tip" style="margin-top:14px"><b>운영 안내</b> ${esc(N.ops)}</div></div></section>
   <section class="band"><div class="wrap"><div class="cathead"><h2>루메니아 둘러보기</h2><p>실제 서버에서 찍은 모습이에요.</p></div><div class="gallery">${W.gallery.map(([f, c]) => `<figure class="shot"><img src="img/photos/${f}.jpg" width="960" height="540" loading="lazy" alt="${esc(c)}"><figcaption>${esc(c)}</figcaption></figure>`).join('')}</div></div></section>
   <section class="band"><div class="wrap"><div class="cathead"><h2>이 세 키만 기억하세요</h2><p>게임 안에서 가장 자주 누르게 될 키예요.</p></div>
   <div class="keys">${keys.map(([k, t, d, id]) => `<a class="key mc" href="#${id}"><span class="cap">${esc(k)}</span><span><b>${esc(t)}</b><span>${esc(d)}</span></span></a>`).join('')}</div></div></section>
