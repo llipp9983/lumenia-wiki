@@ -144,6 +144,22 @@ ol.steps li:not(:last-child)::after{content:"";position:absolute;left:16px;top:3
 .shot{margin:0;background:var(--paper);border:3px solid var(--edge);box-shadow:0 0 0 3px var(--gold),0 0 0 5px var(--edge)}
 .shot img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;image-rendering:auto}
 .shot figcaption{padding:7px 12px 8px;font-size:14px;color:var(--soft);border-top:3px solid var(--edge)}
+.openrow{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.menubtn{display:flex;align-items:center;gap:12px;margin:0;padding:8px 14px 8px 8px;background:var(--paper);border:2px solid var(--edge)}
+.menubtn img{width:64px;height:auto;image-rendering:auto}
+.menubtn figcaption{font-size:14px;color:var(--soft);line-height:1.4}.menubtn b{display:block;color:var(--ink,inherit);font-size:15px}
+.items{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr))}
+.item{display:flex;gap:12px;align-items:center;padding:10px 12px;background:var(--paper);border:2px solid var(--edge)}
+.item .pic{flex:none;width:56px;height:56px;display:grid;place-items:center;background:#2b2118;border:2px solid var(--edge);box-shadow:inset 0 0 0 2px #4a3826}
+.item .pic img{max-width:44px;max-height:44px;width:44px;height:auto;image-rendering:pixelated}
+.item .pic.btn{background:none;border:0;box-shadow:none}.item .pic.btn img{width:54px;max-width:54px;max-height:60px;image-rendering:auto}.item .pic.wide{width:104px}.item .pic.wide img{width:96px;max-width:96px}
+.item b{display:block;font-size:15px}.item span{font-size:13px;color:var(--soft);line-height:1.45}
+dl.parts{margin:0;display:grid;gap:8px}
+dl.parts div{padding:9px 12px;background:var(--paper);border:2px solid var(--edge)}
+dl.parts dt{font-weight:700;margin-bottom:2px}dl.parts dd{margin:0;font-size:15px;line-height:1.55}
+ul.notes{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+ul.notes li{position:relative;padding:8px 12px 8px 30px;background:var(--paper);border:2px solid var(--edge);line-height:1.55}
+ul.notes li::before{content:"";position:absolute;left:11px;top:15px;width:8px;height:8px;background:var(--gold);border:2px solid var(--edge)}
 .gallery{display:grid;gap:16px;grid-template-columns:1fr 1fr}
 @media(min-width:760px){.gallery{grid-template-columns:repeat(3,1fr)}}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:20px;align-items:start}
@@ -407,6 +423,13 @@ const shown = i => {
   const tip = i.tip ? i.tip.replace(/\s*\(\/[^)]*\)/g, '') : '';
   return {open: i.open.filter(o => o[0] !== 'cmd'), steps: i.steps.filter(s => !hasCmd(s)), tip: hasCmd(tip) ? '' : tip};
 };
+const keep = (i, s) => i.id === 'api' || !hasCmd(s);
+const btnFig = i => i.btn ? `<figure class="menubtn"><img src="img/btn/${i.btn[0]}.png" width="64" height="74" alt="${esc(i.btn[1])} 버튼"><figcaption><b>${esc(i.btn[1])}</b>Home 메인 메뉴의 이 버튼</figcaption></figure>` : '';
+const itemGrid = i => i.items && i.items.length ? `<section class="sec"><h2>${esc(i.itemsTitle || '알아 둘 아이템')}</h2><div class="items">${i.items.map(([f, n, t]) => `<div class="item"><div class="pic${f.startsWith('np_') ? ' wide' : ''}${f.startsWith('btn/') ? ' btn' : ''}"><img src="img/${f.startsWith('btn/') ? f : 'items/' + f}.png" alt="" loading="lazy"></div><div><b>${esc(n)}</b>${t ? `<span>${esc(t)}</span>` : ''}</div></div>`).join('')}</div></section>` : '';
+const extra = i => (i.secs || []).map(x => {
+  if (x.dl) { const d = x.dl.filter(([k, v]) => keep(i, v)); return d.length ? `<section class="sec"><h2>${esc(x.h)}</h2><dl class="parts">${d.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></section>` : ''; }
+  const l = (x.list || []).filter(s => keep(i, s)); return l.length ? `<section class="sec"><h2>${esc(x.h)}</h2><ul class="notes">${l.map(s => `<li>${esc(s)}</li>`).join('')}</ul></section>` : '';
+}).join('');
 const shots = id => { const a = (W.shots || {})[id]; return a ? `<div class="shots n${Math.min(3, a.length)}">${a.map(([f, c]) => `<figure class="shot"><img src="img/photos/${f}.jpg" width="960" height="540" loading="lazy" alt="${esc(c)}"><figcaption>${esc(c)}</figcaption></figure>`).join('')}</div>` : ''; };
 function doc(i) {
   const c = i.cat, v = shown(i);
@@ -415,8 +438,10 @@ function doc(i) {
   <h1>${esc(i.name)}${i.mod ? '<span class="tag">모드 필요</span>' : ''}</h1>
   <p class="lead">${esc(i.desc)}</p>
   ${shots(i.id)}
-  ${v.open.length ? `<section class="sec"><h2>여는 법</h2><div class="chips">${v.open.map(chip).join('')}</div></section>` : ''}
+  ${v.open.length || i.btn ? `<section class="sec"><h2>여는 법</h2><div class="openrow">${btnFig(i)}<div class="chips">${v.open.map(chip).join('')}</div></div></section>` : ''}
   ${v.steps.length ? `<section class="sec"><h2>이렇게 써요</h2><ol class="steps">${v.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol></section>` : ''}
+  ${itemGrid(i)}
+  ${extra(i)}
   ${v.tip ? `<section class="sec"><div class="tip">${esc(v.tip)}</div></section>` : ''}
   </article><aside class="side mc"><h3>${icon(c.id)} ${esc(c.name)}</h3>${c.items.map(x => `<a href="#${x.id}"${x.id === i.id ? ' aria-current="page"' : ''}>${ic(x.id)}${esc(x.name)}</a>`).join('')}</aside></div>`;
 }
@@ -499,7 +524,7 @@ document.addEventListener('click', e => {
 document.addEventListener('keydown', e => { const st = e.target.closest && e.target.closest('.stone'); if (st && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); go('guide-' + st.dataset.step); } });
 document.addEventListener('pointermove', e => { const c = e.target.closest && e.target.closest('.card'); if (!c) return; const r = c.getBoundingClientRect(); c.style.setProperty('--mx', e.clientX - r.left + 'px'); c.style.setProperty('--my', e.clientY - r.top + 'px'); });
 
-const pool = all.map(i => ({ico: i.id, href: '#' + i.id, name: i.name, sub: i.cat.name + ' · ' + i.desc, hay: (v => [i.name, i.desc, i.cat.name, ...v.open.map(o => o[1]), ...v.steps].join(' ').toLowerCase())(shown(i))}))
+const pool = all.map(i => ({ico: i.id, href: '#' + i.id, name: i.name, sub: i.cat.name + ' · ' + i.desc, hay: (v => [i.name, i.desc, i.cat.name, ...v.open.map(o => o[1]), ...v.steps, ...(i.items || []).map(x => x[1]), ...(i.secs || []).flatMap(x => x.dl ? x.dl.flat() : x.list || []).filter(t => !hasCmd(t) || i.id === 'api')].join(' ').toLowerCase())(shown(i))}))
   .concat([{ico: 'guide', href: '#guide', name: '입문 가이드', sub: '처음 왔다면 여기서 시작', hay: '입문 가이드 튜토리얼 처음 시작 규칙'}, {ico: 'shift', href: '#shift', name: '시프트 차원', sub: '상위 탐험 콘텐츠', hay: ('시프트 차원 shift ' + JSON.stringify(W.shift)).toLowerCase()}]);
 let hits = [], sel = 0;
 function draw() {
