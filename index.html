@@ -143,6 +143,7 @@ ol.steps li:not(:last-child)::after{content:"";position:absolute;left:16px;top:3
 @media(min-width:640px){.shots.n2{grid-template-columns:1fr 1fr}.shots.n3{grid-template-columns:repeat(3,1fr)}}
 .shot{margin:0;background:var(--paper);border:3px solid var(--edge);box-shadow:0 0 0 3px var(--gold),0 0 0 5px var(--edge)}
 .shot img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;image-rendering:auto}
+.shot.poster{margin:6px 0 18px}.shot.poster img{aspect-ratio:auto;object-fit:contain}
 .shot figcaption{padding:7px 12px 8px;font-size:14px;color:var(--soft);border-top:3px solid var(--edge)}
 .openrow{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
 .menubtn{display:flex;align-items:center;gap:12px;margin:0;padding:8px 14px 8px 8px;background:var(--paper);border:2px solid var(--edge)}
@@ -440,6 +441,7 @@ function doc(i) {
   <h1>${esc(i.name)}${i.mod ? '<span class="tag">모드 필요</span>' : ''}</h1>
   <p class="lead">${esc(i.desc)}</p>
   ${shots(i.id)}
+  ${i.poster ? `<figure class="shot poster"><img src="img/${i.poster}" loading="lazy" alt="${esc(i.name)} 효과표"></figure>` : ''}
   ${v.open.length || i.btn ? `<section class="sec"><h2>여는 법</h2><div class="openrow">${btnFig(i)}<div class="chips">${v.open.map(chip).join('')}</div></div></section>` : ''}
   ${v.steps.length ? `<section class="sec"><h2>이렇게 써요</h2><ol class="steps">${v.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol></section>` : ''}
   ${itemGrid(i)}
