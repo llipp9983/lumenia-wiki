@@ -400,7 +400,7 @@ function scene() {
   ${st}<g id="hero" aria-hidden="true">${heroArt()}</g></svg>
   <div class="title"><h1 class="biglogo"><img src="logo.png" width="280" height="96" alt="루메니아"></h1>
   <span class="sub">처음이라도 걱정 마세요!</span>
-  <p>로비 튜토리얼 길과 같은 순서로 서버를 안내해요. 금 블록을 누르면 그 단계로 가요.</p>
+  <p>마인크래프트가 처음인 뉴비도 편하게 즐길 수 있게 만든 서버예요. 로비 튜토리얼 길과 같은 순서로 안내하니, 금 블록을 눌러 하나씩 따라와 보세요.</p>
   <div class="cta"><a class="mbtn go" href="#guide">${ic('lobby')}튜토리얼 길 따라가기</a><button class="mbtn" type="button" data-search>${ic('search')}시스템 검색</button></div></div></section>`;
 }
 
@@ -409,6 +409,8 @@ function home() {
   const N = W.notice;
   return scene() + `<section class="band" id="notice"><div class="wrap"><div class="cathead"><h2>${esc(N.title)}</h2><p>${esc(N.blurb)}</p></div>
   <div class="tip"><b>입장료</b> ${esc(N.fee)}</div><div class="tip" style="margin-top:14px"><b>참여 신청</b> ${esc(N.apply.text)} <a class="apply" href="${esc(N.apply.url)}" target="_blank" rel="noopener">신청서 작성하기</a></div><div class="tip" style="margin-top:14px"><b>운영 안내</b> ${esc(N.ops)}</div></div></section>
+  <section class="band" id="newbie"><div class="wrap"><div class="cathead"><h2>뉴비도 편하게 시작해요</h2><p>처음 와도 헤매지 않도록 준비해 뒀어요.</p></div>
+  <div class="grid">${[['guide','로비 튜토리얼 길','금 블록 길을 따라 걸으면 서버의 기본을 차례로 배워요.'],['starter','시작 아이템','로비의 시작템 NPC에게 기본 아이템을 받고 출발해요.'],['menu','메인 메뉴 하나로','Home 키 한 번이면 창고, 홈, 워프, 우편함이 다 나와요.'],['death','죽어도 괜찮아요','죽은 자리에 무덤이 생기고, 놓친 아이템은 죽음 기록에서 되찾아요.']].map(([id, t, d]) => `<a class="card mc" href="#${id}"><h3>${esc(t)}</h3><p>${esc(d)}</p></a>`).join('')}</div></div></section>
   <section class="band"><div class="wrap"><div class="cathead"><h2>루메니아 둘러보기</h2><p>실제 서버에서 찍은 모습이에요.</p></div><div class="gallery">${W.gallery.map(([f, c]) => `<figure class="shot"><img src="img/photos/${f}.jpg" width="960" height="540" loading="lazy" alt="${esc(c)}"><figcaption>${esc(c)}</figcaption></figure>`).join('')}</div></div></section>
   <section class="band"><div class="wrap"><div class="cathead"><h2>이 세 키만 기억하세요</h2><p>게임 안에서 가장 자주 누르게 될 키예요.</p></div>
   <div class="keys">${keys.map(([k, t, d, id]) => `<a class="key mc" href="#${id}"><span class="cap">${esc(k)}</span><span><b>${esc(t)}</b><span>${esc(d)}</span></span></a>`).join('')}</div></div></section>
