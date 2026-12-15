@@ -230,6 +230,7 @@ const ICONS = {
   shift:['...pp...','..pPPp..','.pPpPPp.','pPpPpPPp','pPPpPpPp','.pPPpPp.','..pPPp..','...pp...'],
   // one per system and per button
   menu:['..ssss..','.sNNNNs.','sNNrNNNs','sNNrNNNs','sNNNkNNs','sNNNkNNs','.sNNNNs.','..ssss..'],
+  voice:['...kk...','..kSSk..','..kSSk..','..kSSk..','.k.kk.k.','..k..k..','...kk...','..kkkk..'],
   lobby:['.bbbbbb.','bttttttb','bthhhhtb','bttttttb','.bbbbbb.','...bb...','...bb...','..gggg..'],
   worlds:['kkkkkkkk','kpPpPpPk','kPpPpPpk','kpPpPpPk','kPpPpPpk','kpPpPpPk','kPpPpPpk','kkkkkkkk'],
   starter:['bbbbbbbb','bDDDDDDb','bDDDDDDb','kkkyykkk','bDDyyDDb','bDDDDDDb','bDDDDDDb','bbbbbbbb'],
@@ -441,7 +442,7 @@ function doc(i) {
   <h1>${esc(i.name)}${i.mod ? '<span class="tag">모드 필요</span>' : ''}</h1>
   <p class="lead">${esc(i.desc)}</p>
   ${shots(i.id)}
-  ${i.poster ? `<figure class="shot poster"><img src="img/${i.poster}" loading="lazy" alt="${esc(i.name)} 효과표"></figure>` : ''}
+  ${i.poster ? `<figure class="shot poster"><img src="img/${i.poster}" loading="lazy" alt="${esc(i.name)} 안내 그림"></figure>` : ''}
   ${v.open.length || i.btn ? `<section class="sec"><h2>여는 법</h2><div class="openrow">${btnFig(i)}<div class="chips">${v.open.map(chip).join('')}</div></div></section>` : ''}
   ${v.steps.length ? `<section class="sec"><h2>이렇게 써요</h2><ol class="steps">${v.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol></section>` : ''}
   ${itemGrid(i)}
